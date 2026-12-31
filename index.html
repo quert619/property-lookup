@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Lookup Tool</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Property Lookup Tool</h1>
+      <p class="subtitle">
+        Enter any combination of Site ID, property name, street address, city, or state to find the exact or closest matching property.
+      </p>
+    </header>
+
+    <section class="search-panel">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="input-row">
+          <input
+            id="query-input"
+            type="text"
+            placeholder="e.g., 450, Sheraton Denver West, 160 E Flamingo Rd Las Vegas NV..."
+            aria-label="Property search query"
+            disabled
+          />
+          <select id="state-filter" aria-label="Filter by state" disabled>
+            <option value="">All States</option>
+          </select>
+          <button id="search-btn" type="submit" disabled>Lookup</button>
+        </div>
+        <div class="meta-row">
+          <span id="status-text" class="status-text">Loading property directory...</span>
+          <button id="clear-btn" type="button" class="link-btn" hidden>Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="results-section" hidden>
+      <div id="primary-result"></div>
+
+      <div id="alternatives-wrapper" class="alternatives-wrapper" hidden>
+        <h2 class="section-heading">Other Close Matches</h2>
+        <div id="alternatives-list" class="alternatives-list"></div>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <p>No close property match found. Try removing extra words or searching by Site ID, street name, or city.</p>
+    </section>
+  </main>
+</body>
+</html>
